@@ -1,0 +1,21 @@
+pattern,entity
+_spf.google.com,Google (Workspace mail)
+aspmx.l.google.com,Google (Workspace mail)
+spf.protection.outlook.com,Microsoft (365 mail)
+mail.protection.outlook.com,Microsoft (365 mail)
+sendgrid.net,Twilio SendGrid
+mailgun.org,Mailgun
+amazonses.com,Amazon Web Services (SES)
+mcsv.net,Mailchimp
+mandrillapp.com,Mailchimp (Mandrill)
+postmarkapp.com,Postmark
+zendesk.com,Zendesk
+intercom.io,Intercom
+intercomcdn.com,Intercom
+hubspot.com,HubSpot
+hs-scripts.com,HubSpot
+stripe.com,Stripe
+sentry.io,Sentry
+cloudflare.com,Cloudflare
+google-analytics.com,Google (Analytics: check scope)
+googletagmanager.com,Google (Tag Manager: check scope)
