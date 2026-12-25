@@ -108,10 +108,10 @@ def request(url, etag=None):
                 time.sleep(wait)
                 continue
             return e.code, e.headers, body
-        except urllib.error.URLError as e:
+        except OSError as e:
             if attempt <= MAX_RETRIES:
                 wait = 2 ** attempt
-                log(f"network error {e.reason}, retrying in {wait}s")
+                log(f"network error {getattr(e, 'reason', e)}, retrying in {wait}s")
                 time.sleep(wait)
                 continue
             raise

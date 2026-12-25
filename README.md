@@ -370,6 +370,8 @@ gdpr-article-28-subprocessor-register/
 
 Requirements: `bash`, `curl` and `dig` for the collector; Python 3.8+ (standard library only) for the Python scripts; Node 18+ or PHP 8.1+ for the webhook receivers.
 
+Questions about the service or its API go to [support](https://subprocessor.org/support).
+
 ---
 
 ## Sources
