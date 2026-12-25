@@ -29,6 +29,7 @@ Python 3.8+, standard library only.
 
 import argparse
 import datetime as dt
+import http.client
 import json
 import os
 import sys
@@ -92,6 +93,12 @@ def call(method, path, body=None, idempotency_key=None, accept="application/json
                 time.sleep(wait)
                 continue
             return e.code, raw
+        except (OSError, http.client.HTTPException) as e:
+            if attempt >= 5:
+                sys.exit(f"could not reach the API: {getattr(e, 'reason', e)}")
+            wait = 2 ** attempt
+            log(f"network error {getattr(e, 'reason', e)}, retrying in {wait}s (same idempotency key, so no double action)")
+            time.sleep(wait)
     sys.exit("gave up after repeated rate limiting or server errors")
 
 

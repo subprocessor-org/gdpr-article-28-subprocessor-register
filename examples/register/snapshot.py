@@ -40,6 +40,7 @@ Python 3.8+, standard library only.
 import argparse
 import csv
 import datetime as dt
+import http.client
 import json
 import os
 import sys
@@ -108,7 +109,7 @@ def request(url, etag=None):
                 time.sleep(wait)
                 continue
             return e.code, e.headers, body
-        except OSError as e:
+        except (OSError, http.client.HTTPException) as e:
             if attempt <= MAX_RETRIES:
                 wait = 2 ** attempt
                 log(f"network error {getattr(e, 'reason', e)}, retrying in {wait}s")
